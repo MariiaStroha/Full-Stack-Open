@@ -1,35 +1,48 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
+import dbservice from './axiosService'
 import Person from './components/Person'
 import Search from './components/Search'
 import PersonForm from './components/PersonForm'
 
 const App = () => {
-  const [people, setPeople] = useState([
-    { name: 'Arto Hellas', number: '040-123456', id: 1 },
-    { name: 'Ada Lovelace', number: '39-44-5323523', id: 2 },
-    { name: 'Dan Abramov', number: '12-43-234345', id: 3 },
-    { name: 'Mary Poppendieck', number: '39-23-6423122', id: 4 }
-  ]) 
+
+  const [people, setPeople] = useState([])
+
   const [newName, setNewName] = useState('')
 
   const[newNumber, setNewNumber] = useState('')
 
+  useEffect(() => dbservice.getAll()
+                  .then(data => setPeople(data))
+                  .catch(e => alert(e))
+  ,[])
+
   const addPerson = (e) => {
     e.preventDefault()
-    if(people.find(person => person.name === newName)){
-      alert(`${newName} already exists in the phonebook`)
-    }
-    else{
+
+    const exist = people.find(person => person.name === newName)
+
+    if (!exist){
       const nameToAdd = {
         name: newName,
         number: newNumber,
-        id: people.length + 1
       }
-      setPeople(people.concat(nameToAdd))
+      dbservice.post(nameToAdd)
+      .then(createdPerson => setPeople(people.concat(createdPerson)))
+      .catch(e => console.log(e))
     }
-      setNewName('')
-      setNewNumber('')
+    // if both name and number are identical to current newName and newNumber
+    else if (exist.number === newNumber)
+      alert(`${exist.name} already exists in the phonebook`)
+    // Checks if the person name exists in db and then confirms if the user wants to change the number
+    else if (confirm(`${newName} is already added to the phonebook. Replace the old number with a new one?`)){
+      dbservice.patch(exist.id, newNumber).catch(e => console.log(e))
+      setPeople(people.map(person => person.name === newName ? person = {...person, number: newNumber} : person))
+    }
+
+    setNewName('')
+    setNewNumber('')
   }
 
   return (

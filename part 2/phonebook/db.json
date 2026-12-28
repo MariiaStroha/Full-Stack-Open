@@ -21,9 +21,19 @@
       "id": "4"
     },
     {
-      "name": "maria",
-      "number": "123",
-      "id": "PqWkEdVvdwo"
+      "name": "Cady",
+      "number": "12345678",
+      "id": "wEsyVGeur3Q"
+    },
+    {
+      "name": "Another Name",
+      "number": "5555555",
+      "id": "FOQY5FMsCr8"
+    },
+    {
+      "name": "Tommy",
+      "number": "74835564",
+      "id": "WQdxrKm-duQ"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

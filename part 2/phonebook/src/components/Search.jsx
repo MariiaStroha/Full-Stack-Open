@@ -18,7 +18,7 @@ const Search = ({ people }) => {
         const filtered = people.filter(person => person.name.toLowerCase().includes(search.toLowerCase()))
 
         if(filtered.length !== 0)
-            setFilteredPeople(filtered.map(person => <Person key={person.id} info={person} />))
+            setFilteredPeople(filtered.map(person =><li key={person.id}> {person.name} {person.number} </li>))
         else
             setFilteredPeople(<p>No match</p>)
     }
